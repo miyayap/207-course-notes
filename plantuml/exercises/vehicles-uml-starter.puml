@@ -19,11 +19,27 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top.)
 
 interface Chargeable {
-  + charge() : void
-}
+  interface Chargeable {
+    + charge() : void
+  }
 
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
-'       (with their fields and methods), then add the arrows between all four
-'       types.
+  abstract class Vehicle {
+    # make : String
+    + {abstract} maxSpeed() : int
+  }
 
-@enduml
+  class Car {
+    + maxSpeed() : int
+  }
+
+  class ElectricCar {
+    - batteryLevel : int
+    + maxSpeed() : int
+    + charge() : void
+  }
+
+  Vehicle    <|-- Car
+  Car        <|-- ElectricCar
+  Chargeable <|.. ElectricCar
+
+  @enduml

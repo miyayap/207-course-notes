@@ -75,7 +75,7 @@ public class MyHashing {
     // TODO: String.toCharArray() may help.
     int sum = 0;
     for (char c : value.toCharArray()) {
-      sum += c;   // char widens to int, same as above
+      sum += c;
     }
     return sum;
   }
